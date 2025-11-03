@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to Sage | BillyBot</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const state = params.get("state") || "billybot";
+
+    // Your real Sage app client_id from the working link
+    const clientId = "a30eb717-395e-ca95-6388-a104ea5f4abc/14981985-ac20-4952-810a-80c44781d0c4";
+
+    // Your callback URL as registered in Sage
+    const redirectUri = encodeURIComponent("https://tradiebrain.app.n8n.cloud/webhook/onboard/sage/callback");
+
+    // Scopes and country from your working URL
+    const scope = encodeURIComponent("full_access");
+    const country = "gb";
+
+    // Build full Sage OAuth URL
+    const authUrl = `https://www.sageone.com/oauth2/auth/central?filter=apiv3.1&response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&country=${country}&state=${state}`;
+
+    window.location.href = authUrl;
+  </script>
+</head>
+<body>
+  <p>Redirecting to Sage...</p>
+</body>
+</html>
